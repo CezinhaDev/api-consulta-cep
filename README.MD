@@ -1,63 +1,46 @@
-# 🧭 API de Consulta de CEP
+# API de Consulta de CEP
 
-Projeto desenvolvido em **Java Spring Boot** para realizar consultas de endereços através de um CEP, consumindo a API pública [ViaCEP](https://viacep.com.br).
+Projeto em Java com Spring Boot que consulta endereços a partir de um CEP, consumindo a API pública [ViaCEP](https://viacep.com.br) com `RestTemplate`, e documenta o endpoint com Swagger/OpenAPI (springdoc).
 
----
+## Tecnologias
 
-## 🚀 Tecnologias Utilizadas
+- Java 21
+- Spring Boot 3.5.6
+- Spring Web
+- springdoc-openapi 2.8.13 (Swagger UI)
+- Maven (com Maven Wrapper)
 
-- **Java 21**
-- **Spring Boot 3.5.6**
-- **Spring Web**
-- **Maven**
-- **Swagger OpenAPI (para documentação)**
-- **Lombok (opcional para reduzir boilerplate de código)**
+Não há banco de dados neste projeto; é necessária conexão com a internet para consultar o ViaCEP.
 
----
+## Pré-requisitos
 
-## 📂 Estrutura do Projeto
+- JDK 21
 
-src/
-└── main/
-├── java/com/ApiCep/demo/
-│ ├── controller/
-│ │ └── ConsultaCepController.java # Controlador principal da API
-│ ├── dto/
-│ │ └── CepResultDto.java # DTO que transporta os dados do CEP
-│ └── DemoApplication.java # Classe principal do Spring Boot
-└── resources/
-└── application.properties
+## Como rodar
 
-yaml
-Copiar código
+```bash
+git clone https://github.com/CezinhaDev/api-consulta-cep.git
+cd api-consulta-cep
+./mvnw spring-boot:run
+```
 
----
+A API sobe, por padrão, em `http://localhost:8080`. A documentação Swagger UI gerada pelo springdoc fica disponível no caminho padrão da dependência (`/swagger-ui/index.html`).
 
-## ⚙️ Configuração e Execução
+## Endpoint
 
-### 1️⃣ Clonar o repositório:
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| GET | `/consulta-cep/{cep}` | Retorna os dados de endereço do CEP informado |
 
-git clone https://github.com/SEU_USUARIO/ApiCep.git
-2️⃣ Acessar o diretório do projeto:
-bash
+Exemplo:
 
-3️⃣ Rodar o projeto:
+```bash
+curl http://localhost:8080/consulta-cep/01001000
+```
 
-mvn spring-boot:run
-4️⃣ Acessar a aplicação:
-Servidor padrão: http://localhost:8080
+Resposta (campos do `CepResultDto`):
 
-🔍 Endpoint Principal
-GET /api/cep/{cep}
-Descrição: Retorna os dados completos de endereço a partir de um CEP válido.
-
-Exemplo de Requisição:
-
-bash
-Copiar código
-GET http://localhost:8080/api/cep/01001000
-Exemplo de Resposta:
-
+```json
 {
   "cep": "01001-000",
   "logradouro": "Praça da Sé",
@@ -70,41 +53,14 @@ Exemplo de Resposta:
   "ddd": "11",
   "siafi": "7107"
 }
-🧾 Documentação da API (Swagger)
-Após iniciar o projeto, acesse:
+```
 
-👉 http://localhost:8080/swagger-ui.html
+## Conceitos aplicados
 
-Lá você pode:
+- DTO (`CepResultDto`) para transportar os dados retornados pela API externa
+- Controller REST com anotações do OpenAPI (`@Tag`, `@Operation`, `@Schema`)
+- Consumo de API externa (ViaCEP) com `RestTemplate`
 
-Visualizar todos os endpoints disponíveis.
+## Autor
 
-Testar requisições diretamente no navegador.
-
-Ver exemplos de resposta e status codes.
-
-📘 Classe Principal (DemoApplication.java)
-
-@SpringBootApplication
-public class DemoApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(DemoApplication.class, args);
-    }
-}
-🧠 Conceitos Aplicados
-DTO (Data Transfer Object) para transportar dados entre camadas.
-
-Controller REST para gerenciar as rotas da aplicação.
-
-Consumo de API externa (ViaCEP) utilizando RestTemplate ou WebClient.
-
-Documentação automatizada com Swagger/OpenAPI.
-
-📄 Licença
-Este projeto é de uso livre para fins educacionais e pessoais.
-Criado com ❤️ por César Henrique.
-
-🔗 Contato
-💼 LinkedIn
-
-💻 GitHub
+César Henrique — [GitHub](https://github.com/CezinhaDev)
